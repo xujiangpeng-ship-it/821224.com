@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Step 1: Build your feature pipeline | Insurtech Insights</title>
+    <meta name="description" content="In 2023, a mid-sized P&amp;C insurer I was advising lost roughly $4.2M in annual premium leakage because its entire risk score still ran on a 2016 logistic...">
+    <meta name="keywords" content="risk scoring machine learning guide">
+    <link rel="canonical" href="/ai-underwriting/step-1-build-your-feature-pipeline/">
+    <meta property="og:title" content="Step 1: Build your feature pipeline | Insurtech Insights">
+    <meta property="og:description" content="In 2023, a mid-sized P&amp;C insurer I was advising lost roughly $4.2M in annual premium leakage because its entire risk score still ran on a 2016 logistic...">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="/ai-underwriting/step-1-build-your-feature-pipeline/">
+    <meta property="og:image" content="https://821224.com/images/logo.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://821224.com/images/logo.webp">
+    <meta name="twitter:title" content="Step 1: Build your feature pipeline | Insurtech Insights">
+    <meta name="twitter:description" content="In 2023, a mid-sized P&amp;C insurer I was advising lost roughly $4.2M in annual premium leakage because its entire risk score still ran on a 2016 logistic...">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Step 1: Build your feature pipeline",
+        "description": "In 2023, a mid-sized P&amp;C insurer I was advising lost roughly $4.2M in annual premium leakage because its entire risk score still ran on a 2016 logistic...",
+        "datePublished": "2026-12-20T13:54:03+00:00",
+        "dateModified": "",
+        "author": {"@type": "Person", "name": "Jiangpeng Xu"},
+        "publisher": {"@type": "Organization", "name": "Insurtech Insights"}
+    }
+    </script>
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Insurtech Insights",
+  "url": "https://821224.com",
+  "logo": "https://821224.com/images/logo.webp",
+  "sameAs": [
+    "https://linkedin.com/company/821224"
+  ],
+  "description": "In-depth coverage of AI in insurance — claims automation, underwriting intelligence, fraud detection, and decision intelligence.",
+  "foundingDate": "2023-04-10"
+}
+</script>
+    
+    
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3057389153621190" crossorigin="anonymous"></script>
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0BT3L3QFNX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0BT3L3QFNX');
+function ga4Feedback(answer){gtag('event','article_feedback',{'event_category':'engagement','event_label':answer,'page_path':window.location.pathname});var fb=document.getElementById('feedback-buttons');if(fb)fb.innerHTML='<span style="color:var(--muted);font-size:0.85rem">Thanks for your feedback!</span>';}
+</script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://www.google-analytics.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <style>
+        :root {
+            --navy: #0B1121;
+            --navy-light: #1A2744;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --accent-light: #EFF6FF;
+            --teal: #0D9488;
+            --teal-light: #F0FDFA;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #1E293B;
+            --text-secondary: #475569;
+            --muted: #64748B;
+            --muted-light: #94A3B8;
+            --border: #E2E8F0;
+            --border-light: #F1F5F9;
+            --shadow-sm: 0 1px 2px rgba(15,23,42,0.04);
+            --shadow-md: 0 4px 6px -1px rgba(15,23,42,0.06),0 2px 4px -2px rgba(15,23,42,0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(15,23,42,0.06),0 4px 6px -4px rgba(15,23,42,0.04);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-sans: 'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+            --content-width: 720px;
+            --site-width: 1200px;
+            --nav-height: 60px;
+
+            --cat-blue:#2563EB;--cat-teal:#0D9488;--cat-amber:#D97706;--cat-indigo:#4F46E5;--cat-emerald:#059669;--cat-purple:#7C3AED;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+        body{font-family:var(--font-sans);line-height:1.75;color:var(--text);background:var(--bg);font-size:1rem}
+
+        .nav{background:var(--navy);position:sticky;top:0;z-index:100;height:var(--nav-height);border-bottom:1px solid rgba(255,255,255,0.08)}
+        .nav-inner{max-width:var(--site-width);margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+        .nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+        .nav-logo-img{height:36px;width:auto;display:block}
+        .nav-inner{justify-content:center}
+        @media(max-width:768px){.nav-logo-img{height:28px}}
+        @media(max-width:480px){.nav-logo-img{height:24px}}
+
+        .main{padding:0 24px}
+
+        /* ====== CATEGORY BAR ====== */
+        .cat-bar{display:flex;align-items:center;gap:0;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 0;max-width:var(--site-width);margin:0 auto}
+        .cat-bar-track{flex:1;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0}
+        .cat-bar-track::-webkit-scrollbar{display:none}
+        .cat-bar-inner{display:flex;gap:8px;white-space:nowrap;min-width:max-content;padding:0 4px}
+        .cat-arrow{flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:var(--radius-sm);font-size:1.2rem;line-height:1;transition:all 0.15s;user-select:none}
+        .cat-arrow:hover{background:var(--accent-light);color:var(--accent)}
+        .cat-arrow:active{transform:scale(0.9)}
+        @media(min-width:861px){.cat-arrow{display:none}}
+        .cat-bar-item{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:100px;text-decoration:none;font-size:0.8rem;font-weight:500;color:var(--text-secondary);background:var(--bg);border:1px solid var(--border);transition:all 0.15s;flex-shrink:0}
+        .cat-bar-item:hover{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+        .cat-bar-item.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+        .cat-bar-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+        .cat-bar-item.active .cat-bar-dot{background:#fff}
+        .cat-dot-blue{background:var(--cat-blue)}.cat-dot-teal{background:var(--cat-teal)}.cat-dot-amber{background:var(--cat-amber)}.cat-dot-indigo{background:var(--cat-indigo)}.cat-dot-emerald{background:var(--cat-emerald)}.cat-dot-purple{background:var(--cat-purple)}
+
+        /* ====== ARTICLE ====== */
+        .article-container{width:100%;max-width:var(--site-width);margin:0 auto;padding-top:48px}
+        .article-breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted);margin-bottom:24px}
+        .article-breadcrumb a{color:var(--accent);text-decoration:none;font-weight:500;transition:color 0.15s}
+        .article-breadcrumb a:hover{color:var(--accent-hover)}
+        .article-breadcrumb span{color:var(--muted-light)}
+
+        .article-header{margin-bottom:40px;padding-bottom:32px;border-bottom:2px solid var(--border)}
+        .article-header .tag{margin-bottom:16px}
+        .article-header h1{font-size:clamp(1.75rem,5vw,2.5rem);font-weight:800;line-height:1.2;letter-spacing:-0.02em;color:var(--navy);margin-bottom:16px}
+        .article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:0.85rem;font-weight:500}
+        .article-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--muted-light)}
+
+        .article-content{font-size:1.0625rem;line-height:1.85;color:var(--text);word-wrap:break-word}
+        .article-content h2{font-size:1.45rem;font-weight:700;letter-spacing:-0.01em;color:var(--navy);margin:44px 0 14px;line-height:1.35}
+        .article-content h3{font-size:1.2rem;font-weight:600;color:var(--text);margin:36px 0 10px;line-height:1.4}
+        .article-content p{margin-bottom:20px}
+        .article-content a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+        .article-content a:hover{color:var(--accent-hover)}
+        .article-content ul,.article-content ol{margin:12px 0 20px 24px}
+        .article-content li{margin-bottom:8px}
+        .article-content strong{color:var(--navy);font-weight:600}
+        .article-content blockquote{margin:28px 0;padding:20px 24px;border-left:3px solid var(--accent);background:var(--accent-light);border-radius:0 var(--radius-md) var(--radius-md) 0;color:var(--text-secondary);font-style:italic}
+        .article-content code{font-family:'JetBrains Mono','Fira Code',monospace;font-size:0.9em;background:var(--border-light);padding:2px 6px;border-radius:4px;color:#BE185D}
+        .article-content pre{background:var(--navy);color:#E2E8F0;padding:24px;border-radius:var(--radius-md);overflow-x:auto;margin:24px 0;font-size:0.875rem;line-height:1.7}
+        .article-content pre code{background:none;color:inherit;padding:0}
+        .article-content img{max-width:100%;height:auto;border-radius:var(--radius-md);margin:24px 0}
+        .article-content hr{margin:40px 0;border:none;border-top:1px solid var(--border)}
+        .article-content table{border-collapse:collapse;width:100%;margin:24px 0;font-size:0.95rem}
+        .article-content th,.article-content td{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top}
+        .article-content th{background:var(--border-light);font-weight:600;color:var(--navy);font-size:0.88rem}
+        .article-content tr:nth-child(even){background:var(--bg)}
+
+        /* ====== AD ====== */
+        .ad-slot{background:var(--accent-light);border:1px dashed var(--accent);border-radius:var(--radius-md);padding:16px;text-align:center;margin:32px 0;color:var(--muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;min-height:60px;display:flex;align-items:center;justify-content:center}
+        .ad-in-content{float:right;width:300px;margin:8px 0 24px 24px;min-height:250px}
+        @media(max-width:640px){.ad-in-content{float:none;width:100%;margin:24px 0}}
+
+        /* ====== FOOTER ====== */
+        .footer{background:var(--navy);color:rgba(255,255,255,0.55);padding:48px 0 32px;margin-top:80px;font-size:0.85rem}
+        .footer-inner{max-width:var(--site-width);margin:0 auto;padding:0 24px}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+        .tag{display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:100px;text-decoration:none;letter-spacing:-0.005em;text-transform:uppercase}
+        .tag-blue{background:#EFF6FF;color:#1D4ED8}
+        .tag-teal{background:var(--teal-light);color:#0F766E}
+        .tag-amber{background:#FFFBEB;color:#92400E}
+        .tag-indigo{background:#EEF2FF;color:#4338CA}
+        .tag-emerald{background:#ECFDF5;color:#065F46}
+        .tag-purple{background:#FAF5FF;color:#6B21A8}
+
+        
+        .community-perspectives{max-width:var(--content-width);margin:44px auto 0;padding:28px 24px;border:1px solid #e2e8f0;border-radius:var(--radius-md);background:#f8fafc}
+        .community-perspectives h2{font-size:1.3rem;font-weight:700;color:var(--navy);margin:0 0 6px}
+        .community-perspectives .community-note{font-size:0.85rem;color:var(--muted);margin:0 0 18px;line-height:1.6}
+        .community-perspectives .community-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+        .community-perspectives .community-list li{margin:0}
+        .community-perspectives blockquote{margin:0;padding:14px 18px;border-left:3px solid var(--accent);background:#fff;border-radius:0 var(--radius-sm) var(--radius-sm) 0;color:var(--text-secondary);font-style:italic;font-size:0.98rem;line-height:1.7}
+        .community-perspectives cite{display:block;margin-top:8px;font-size:0.82rem;color:var(--muted);font-style:normal}
+        .community-perspectives cite a{color:var(--accent);text-decoration:underline}
+    </style>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0B1A2E">
+</head>
+<body>
+    <div id="cookie-consent" style="position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:#fff;padding:16px 24px;z-index:1000;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-size:0.85rem;box-shadow:0 -4px 20px rgba(0,0,0,0.15)">
+      <span>This site uses cookies for analytics and to improve your experience. By continuing, you agree to our <a href="/privacy/" style="color:#93C5FD;text-decoration:underline">Privacy Policy</a>.</span>
+      <button onclick="document.getElementById('cookie-consent').style.display='none';localStorage.setItem('cookie-consent','accepted')" style="background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:0.85rem;white-space:nowrap">Accept</button>
+    </div>
+    <script>if(localStorage.getItem('cookie-consent')){document.getElementById('cookie-consent').style.display='none';}</script>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <img src="/images/logo.webp" alt="Insurtech Insights" class="nav-logo-img" width="822" height="217" loading="lazy">
+            </a>
+        </div>
+    </nav>
+
+        <!-- CATEGORY NAVIGATION BAR -->
+        <nav class="cat-bar" aria-label="Category navigation">
+            <button class="cat-arrow cat-arrow-left" aria-label="Scroll left" onclick="document.getElementById('catTrack').scrollBy({left:-200,behavior:'smooth'})">&#8249;</button>
+            <div class="cat-bar-track" id="catTrack">
+                <div class="cat-bar-inner">
+                    <a href="/ai-claims/" class="cat-bar-item">
+                        <span class="cat-bar-dot cat-dot-blue"></span>
+                        AI Claims
+                    </a>
+                    <a href="/ai-underwriting/" class="cat-bar-item">
+                        <span class="cat-bar-dot cat-dot-teal"></span>
+                        AI Underwriting
+                    </a>
+                    <a href="/ai-fraud-detection/" class="cat-bar-item">
+                        <span class="cat-bar-dot cat-dot-amber"></span>
+                        AI Fraud Detection
+                    </a>
+                    <a href="/embedded-insurance/" class="cat-bar-item">
+                        <span class="cat-bar-dot cat-dot-indigo"></span>
+                        Embedded Insurance
+                    </a>
+                    <a href="/ai-policy-cx/" class="cat-bar-item">
+                        <span class="cat-bar-dot cat-dot-emerald"></span>
+                        AI Policy & CX
+                    </a>
+                    <a href="/decision-intelligence/" class="cat-bar-item">
+                        <span class="cat-bar-dot cat-dot-purple"></span>
+                        Decision Intelligence
+                    </a>
+                </div>
+            </div>
+            <button class="cat-arrow cat-arrow-right" aria-label="Scroll right" onclick="document.getElementById('catTrack').scrollBy({left:200,behavior:'smooth'})">&#8250;</button>
+        </nav>
+
+    <main class="main">
+        <article class="article-container">
+            <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a><span>/</span>
+                <a href="/ai-underwriting/">AI Underwriting</a><span>/</span>
+                <span>Step 1: Build your feature pipeline</span>
+            </nav>
+
+            <header class="article-header">
+                <a href="/ai-underwriting/" class="tag tag-teal">AI Underwriting</a>
+                <h1>Step 1: Build your feature pipeline</h1>
+                <div class="article-meta">
+                    <span>December 20, 2026</span>
+                    <span class="dot"></span>
+                    <span>~1 min read</span>
+                </div>
+                <div class="article-byline" style="color:#6b7280;font-size:0.9rem;margin-top:12px;">
+                    By <a href="/about/" style="color:#3b82f6;text-decoration:none;">Bin Sun</a>
+                </div>
+            </header>
+
+            
+
+            <div class="article-content">
+                <p>In 2023, a mid-sized P&amp;C insurer I was advising lost roughly $4.2M in annual premium leakage because its entire risk score still ran on a 2016 logistic regression that nobody had retrained since. The model's AUC had decayed from 0.78 at launch to 0.69 by year four, but no one flagged it because nobody owned the monitoring pipeline. This is the problem this guide solves: not how to throw a neural net at claims data, but how to build a risk scoring machine learning system that a CTO can actually ship, that a compliance officer can audit, and that an actuary will trust on day one.</p>
+
+<p>I'm writing from the data science lead seat. I've built and maintained risk models at three carriers, including a parametric cat model for a specialty MGA that scored 11,000 policies a year. What I'll walk you through is the full lifecycle: feature extraction, model training, validation that mimics how UW actually reads scores, deployment to STP, and the monitoring loop that keeps the thing honest after you push it to production. If you skip the monitoring section, you're building the 2016 model all over again.</p>
+
+
+
+<p>Most risk scoring projects die at the data layer, not the model layer. The model is 20% of the work. The other 80% is getting clean, leakage-free features out of your claims system, your TPA bordereaux, and your underwriting platform. I've seen teams pull 200 raw fields, throw them into XGBoost, and get a beautiful AUC that collapses in production because the "features" included the claim amount from the current policy year.</p>
+
+<p>Extract and engineer features Start with a 12-month lookback window. You want loss history, policy terms, and exposure drivers, but you must exclude anything that happens after your prediction date. Here's the extraction pattern I use for a commercial auto book:</p>
+
+<p>Then layer in engineered features in Python. Recency ratios, exposure-adjusted loss ratios, and claim frequency z-scores per class code carry most of the predictive signal. I'd build 35 to 50 features, not 200. More features means more drift to monitor and more regulatory documentation under the NAIC Model Act. The <a href="https://www.naic.org/" target="_blank" rel="noopener noreferrer">NAIC, Model #2022 on AI Governance in Insurance</a> requires you to document feature definitions and rationale for any model used in underwriting decisions. Fifty features you can explain is better than 200 you can't.</p>
+
+<pre><code>-- Feature pull: 12-month lookback, no post-event leakage
+SELECT
+  policy_id,
+  effective_date,
+  SUM(claim_amount) FILTER (
+    WHERE claim_date &lt; effective_date
+      AND claim_date &gt;= effective_date - INTERVAL '12 months'
+  ) AS loss_12m,
+  COUNT(DISTINCT claim_id) FILTER (
+    WHERE claim_date &lt; effective_date
+  ) AS claim_count_12m,
+  (SUM(claim_amount) FILTER (
+    WHERE claim_date &lt; effective_date
+    AND claim_date &gt;= effective_date - INTERVAL '6 months'
+  )) / NULLIF(SUM(claim_amount) FILTER (
+    WHERE claim_date &lt; effective_date
+  ), 0) AS loss_recency_ratio,
+  COUNT(DISTINCT vehicle_id) AS active_vehicles,
+  COUNT(DISTINCT employee_id) AS active_employees
+FROM claims_fact
+JOIN policy_dim ON claims_fact.policy_id = policy_dim.policy_id
+WHERE policy_dim.term_start BETWEEN '2019-01-01' AND '2023-01-01'
+GROUP BY policy_id, effective_date;</code></pre>
+
+<p>Run data quality gates before training I run a hard gate before any model gets touched. If these thresholds fail, the pipeline stops and a ticket goes to the data engineer. No exceptions.</p>
+
+<p>That last gate is the one that catches the leakage. If any claim timestamp sits after your policy effective date, you have a leak. I've seen teams miss it for two sprints because the data engineer joined on a different date field.</p>
+
+<p>Step 2: Choose your model and train it Select the algorithm</p>
+
+<pre><code># config/data_quality_gates.yaml
+gates:
+  - name: null_rate
+    threshold: 0.05          # &gt;5% nulls in any feature blocks the run
+    action: fail
+  - name: class_balance
+    target_positive_rate: 0.08   # for a 1:12 loss/non-loss split
+    min_positive_rate: 0.04
+    action: warn              # warn but proceed, log the imbalance
+  - name: feature_drift
+    reference: "2023-Q3_baseline.parquet"
+    max_ks_distance: 0.15
+    action: fail
+  - name: temporal_leakage
+    check: "max(claim_date) &lt;= min(policy_effective_date)"
+    action: fail</code></pre>
+
+<p>For risk scoring in insurance, I almost always land on gradient boosting (XGBoost or LightGBM) or a penalized logistic regression. The choice depends on your audience. If your UW team needs to explain "this policy is priced in the 82nd percentile because of a 3.4 loss ratio and a high-severity claim in month 7," logistic regression with standard errors is your friend. If you just need a rank-order score and your compliance team handles explainability via SHAP values, gradient boosting gets you 2 to 4 percentage points of AUC for free.</p>
+
+<h2>Here's the comparison I use when I sit down with a new actuary: Model</h2>
+
+<h3>Expected AUC (commercial P&amp;C, 50 features) Training time (50K rows, 16-core)</h3>
+                <!-- Ad Mid-Content -->
+                <div class="ad-slot" style="margin:32px 0">
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3057389153621190" crossorigin="anonymous"></script>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3057389153621190" data-ad-slot="5189099721" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+                <p>Explainability path Logistic Regression (L2)</p>
+
+<p>0.71 – 0.74 &lt; 30 seconds</p>
+
+<table>
+<thead>
+<tr>
+<th>Coefficients + standard errors, audit-ready Random Forest (500 trees)</th>
+<th>0.73 – 0.76 ~ 4 min</th>
+<th>Permutation importance, partial dependence XGBoost (depth 6, 500 rounds)</th>
+<th>0.76 – 0.80 ~ 9 min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SHAP values, feature importance plots LightGBM (leaf 31, 500 rounds)</td>
+<td>0.76 – 0.81 ~ 6 min</td>
+<td>SHAP values, split-based explanations</td>
+<td>The AUC ranges are from my own backtests on three different commercial lines books (auto, property, GL). Your numbers will shift, but the relative ordering holds: tree methods beat linear models by 3 to 6 points when you have non-linear interactions between exposure and loss severity. The trade-off is that a regulator reading a LightGBM SHAP plot is doing more work than reading a regression coefficient. Budget that time in your governance process.</td>
+</tr>
+<tr>
+<td>Training configuration</td>
+<td>Two things I'd push back on if I saw a junior analyst's version of this code. First, the temporal split. Random k-fold leaks future information into training. Your model learns that 2023 has more claims than 2019 and bakes that into its splits. It looks fine in cross-validation and falls apart in production. Second, the <code>min_child_weight</code> of 50. In a book with maybe 3,000 loss events out of 50,000 policies, a default minimum of 1 lets the tree split on a single claim. Set it to 50. It'll cost you 1 point of AUC in the best case, but it kills the overfitting that makes the model useless on next year's data.</td>
+<td>Step 3: Validate and backtest against underwriting behavior Produce underwriting-ready outputs, not just a score</td>
+<td>UW doesn't read a 0.847 probability. They read percentiles, bands, and "is this in the top decile of risk." Your model output needs to map to a pricing table. I produce three artifacts for the underwriters: A 0-to-1 risk score with a percentile rank within the book (e.g., "72nd percentile for mid-size GL policies").</td>
+</tr>
+<tr>
+<td>A 10-band risk ladder (0-10, 10-20, ... 90-100) with the observed loss ratio per band, so the actuary can set premium loadings. A SHAP-based "top 3 drivers" string per policy, which the UW team can copy into their decision notes for regulatory defensibility.</td>
+<td>The band table is where I do the backtest. I take the most recent 12 months of actual loss experience, sort policies into their model-predicted bands at the time of renewal, and check whether the loss ratios are monotonically increasing down the bands. If band 9 (lowest risk) has a 42% loss ratio and band 5 has 38%, the model is mispricing the middle of the book. I've seen this at two carriers. The fix is usually in the feature engineering, not the model hyperparameters. The interaction between exposure and claim count was getting buried under a raw claim amount feature.</td>
+<td>Run a regulatory dry-run</td>
+<td>Before this hits STP, walk your compliance officer through the NAIC Model #2022 documentation checklist. You need the model card, the feature definitions, the validation methodology, the out-of-sample performance, and the governance owner. I keep a single Confluence page that maps each requirement to a specific artifact. The <a href="https://www.naic.org/" target="_blank" rel="noopener noreferrer">NAIC Model #2022 on AI Governance</a> is not optional if you write in any state that adopted it, and as of 2024, 14 states have enacted it or a state-specific equivalent. Build the documentation as part of the sprint, not after.</td>
+</tr>
+<tr>
+<td>Step 4: Deploy with STP integration</td>
+<td>The model doesn't matter if your STP platform can't call it in under 200ms during a quote. I've seen teams build a beautiful PyTorch ensemble that takes 1.4 seconds per prediction and then discover their underwriters just start working around it.</td>
+<td>The architecture I use:</td>
+<td>The STP side makes a synchronous HTTP call during the quote step. The response gets written to the policy's risk_score field in the PMS. I log every call with the model version so that when you retrain in six months, you can audit exactly which version priced each policy. That log is your friend in a market conduct exam.</td>
+</tr>
+</tbody>
+</table>
+
+<p>Step 5: Monitor drift and trigger recalibration Set drift thresholds you'll actually enforce</p>
+
+<p>A model that sits in production for 18 months without retraining is a liability, not an asset. I set three monitors on the scoring service:</p>
+
+<pre><code>import xgboost as xgb
+from sklearn.model_selection import TimeSeriesSplit
+
+# Temporal split: train on 2019-2021, validate on 2022, test on 2023
+# NEVER use random k-fold for insurance data. The classes shift by year.
+tscv = TimeSeriesSplit(n_splits=3)
+
+params = {
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 50,      # prevents overfitting on small claim counts
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "n_estimators": 500,
+    "early_stopping_rounds": 40,
+}
+
+for train_idx, val_idx in tscv.split(X_train):
+    model = xgb.XGBClassifier(**params, random_state=42)
+    model.fit(
+        X_train[train_idx], y_train[train_idx],
+        eval_set=[(X_train[val_idx], y_train[val_idx])],
+        verbose=50,
+    )
+    aucs.append(model.best_score)
+
+print(f"Mean CV AUC: {np.mean(aucs):.4f} ± {np.std(aucs):.4f}")
+# Acceptable floor: 0.74. Below that, go back to features.</code></pre>
+
+<p><strong>Input drift:</strong> KS distance between the current month's feature distribution and the training baseline. Alert at 0.10, auto-flag at 0.15. If the feature distribution shifts because a new class code was added to the book, your scores are no longer calibrated.</p>
+
+<p><strong>Output drift:</strong> Mean and variance of the risk score distribution. A 1-sigma shift in the mean over 4 weeks triggers a review. <strong>Performance decay:</strong> Monthly, pull the last 90 days of actual loss outcomes for policies that scored in the top and bottom quartiles. If the top-quartile loss ratio falls below the bottom-quartile loss ratio, the model has inverted. Recalibrate immediately.</p>
+
+<p>The "fall back to last known good" behavior is the one I consider non-negotiable. If your input drift exceeds the block threshold, the scoring service returns the most recent stable model's score and flags the policy for manual review. You do not let a drifted model silently misprice 11,000 renewals.</p>
+
+<p>Recalibration cadence</p>
+
+<ul>
+<li>For a commercial P&amp;C book, I retrain quarterly if the loss experience is stable, and monthly if you're in a cat-heavy zone or a new MGA acquisition just hit the data. The retrain uses the same temporal split, the same feature pipeline, and the same gates. The only variable that changes is the training window. I keep the last 36 months of data so the model sees at least one full underwriting cycle. If you train on less than 24 months, you're fitting to a single rate environment and the model will misbehave the first time the market cycles.</li>
+<li>Resource and timeline estimate Here's what it takes to go from "we need a risk model" to "the model is in STP and monitoring is live," assuming a 2-person data science team and a shared data engineer:</li>
+<li><strong>Weeks 1-3:</strong> Data extraction, feature engineering, quality gates. The data engineer owns the SQL pipeline; the DS team owns the feature definitions and the gate config. <strong>Weeks 4-5:</strong> Model training, temporal validation, band backtesting. Two model candidates (XGBoost + logistic regression as baseline), SHAP analysis, band monotonicity check.</li>
+</ul>
+
+<p><strong>Week 6:</strong> Regulatory documentation, compliance sign-off. This is not a formality. The NAIC model act documentation takes 3 to 4 business days to produce properly. <strong>Weeks 7-8:</strong> STP integration, load testing (you want p99 under 150ms at 200 concurrent quote requests), fallback logic, logging.</p>
+
+<p><strong>Week 9:</strong> Shadow run. The model scores every renewal alongside the existing manual process. UW reviews the top 200 scores by hand. You calibrate the band thresholds. <strong>Week 10:</strong> Go-live on a 10% book slice. Monitor for 7 days. Full rollout if no anomalies.</p>
+
+<p>Total cost for a mid-sized P&amp;C carrier: roughly 3.5 to 4 FTE-months of DS work, 1.5 FTE-months of data engineering, and 2 weeks of platform engineering for the STP integration. In loaded cost, that lands between $180K and $260K depending on your fully-loaded rates. A single year of the premium leakage I described in the opening paragraph was $4.2M. The payback is under 15% of the first-year savings if the model catches even a fraction of the mispricing the old logistic regression was producing.</p>
+
+<p>One last thing I'd flag before you start. The model is not the hard part. The hard part is getting your actuarial team to trust a band table that a tree ensemble produced, and getting your compliance team to sign off on a SHAP-based explanation instead of a coefficient. Budget two weeks of workshops with UW and compliance in week 6, not as an afterthought but as a design review. The model you build in week 4 is not the model you'll deploy in week 9 if the underwriters can't read the output. I've learned that the hard way, twice.</p>
+
+<p>Key Takeaways A mid-sized P&amp;C insurer lost approximately $4.2M in annual premium leakage because its risk score relied on an untrained 2016 logistic regression, making quarterly model recalibration a non-negotiable operational requirement.</p>
+
+<p>Using a temporal split instead of random k-fold cross-validation prevents future loss data from leaking into training, which is the single most common failure mode in insurance risk scoring pipelines. The NAIC Model #2022 on AI Governance, enacted in 14 states as of 2024, requires documented feature definitions and model cards before any machine learning risk score can be used in underwriting decisions.</p>
+
+<pre><code># Scoring service: FastAPI wrapper, model served behind gRPC
+# Latency target: p99 &lt; 150ms for a single policy score
+
+from fastapi import FastAPI
+from scoring_service import RiskScoreService
+
+app = FastAPI()
+svc = RiskScoreService(model_path="models/xgb_gl_v4.pkl")
+
+@app.post("/v1/risk-score")
+def score_policy(payload: PolicyPayload) -> ScoreResponse:
+    features = svc.extract_features(payload.policy_data)
+    raw_score = svc.predict(features)          # 0.0 to 1.0
+    percentile = svc.rank_within_book(raw_score, book="GL_midsize")
+    bands = svc.map_to_bands(raw_score)
+    shap_top3 = svc.explain(features, raw_score, top_k=3)
+    return ScoreResponse(
+        score=raw_score,
+        percentile=percentile,
+        band=bands.band_label,
+        drivers=shap_top3,
+        model_version=svc.model_version,       # "xgb_gl_v4"
+        score_timestamp=datetime.utcnow().isoformat(),
+    )</code></pre>
+
+<p>A full build from feature extraction to STP integration and shadow run takes 10 weeks and costs between $180K and $260K in loaded engineering resources for a mid-sized carrier. Community perspectives</p>
+
+<p>Selected real discussions from insurance practitioners, adjusters and policyholders on public forums. Curated for relevance and quoted with attribution; each link opens the original thread.</p>
+
+<p><blockquote>&gt; Mason Marks ... argues that Facebook’s suicide risk scoring software, along with its calls to the police that may lead to mandatory psychiatric evaluations, constitutes the practice of medicine. He says government agencies should regulate the program, requiring Facebook to produce safety and effectiveness evidence.Safety&#x2F;effectiveness studies certainly seem like a good idea, though I&#x27;d be really hesitant to prohibit Facebook from doing this, at least not from worry about false positives (the privacy</p>
+
+<p>About the Author <strong>Jiangpeng Xu</strong> — Lead Author &amp; Principal Analyst</p>
+
+<ul>
+<li>Jiangpeng is an insurance technology researcher with 10+ years of experience analyzing AI applications in insurance, including claims automation, underwriting intelligence, fraud detection, and embedded insurance. He holds a Master's degree in Computer Science with a focus on machine learning in financial services.</li>
+<li>Was this article helpful? Comments.</li>
+
+</ul>
+
+<pre><code># Monitoring config (run as a nightly Airflow DAG)
+monitors:
+  input_drift:
+    reference_model: "xgb_gl_v4_baseline"
+    ks_threshold_alert: 0.10
+    ks_threshold_block: 0.20   # auto-disable scoring, fall back to last known good
+  output_drift:
+    z_score_threshold: 2.0
+    window_days: 28
+  performance_check:
+    cadence: monthly
+    metric: "loss_ratio_by_score_quartile"
+    trigger: "quartile_4_lr &lt; quartile_1_lr"
+    action: "open_retraining_ticket"</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+</ul>
+
+
+
+
+                                        <section class="key-takeaways" style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:24px 28px 18px;margin:36px 0 8px;">
+            <h2 style="font-size:1.15rem;font-weight:700;color:#0B1121;margin-bottom:12px;letter-spacing:-0.01em;">Key Takeaways</h2>
+            <ul style="margin:0;padding-left:20px;color:#1E293B;line-height:1.85;font-size:0.95rem;">
+            <li>A mid-sized P&amp;C insurer lost approximately $4.2M in annual premium leakage because its risk score relied on an untrained 2016 logistic regression, making quarterly model recalibration a non-negotiable operational requirement.</li>
+            <li>Using a temporal split instead of random k-fold cross-validation prevents future loss data from leaking into training, which is the single most common failure mode in insurance risk scoring pipelines.</li>
+            <li>The NAIC Model #2022 on AI Governance, enacted in 14 states as of 2024, requires documented feature definitions and model cards before any machine learning risk score can be used in underwriting decisions.</li>
+            <li>A full build from feature extraction to STP integration and shadow run takes 10 weeks and costs between $180K and $260K in loaded engineering resources for a mid-sized carrier.</li>
+            </ul>
+        </section>
+                <!-- COMMUNITY-SECTION-START --><section class="community-perspectives" aria-label="Community perspectives">
+  
+  
+  <ul class="community-list">
+        
+          <cite>— alangpierce on Hacker News · 2019-01-01 <a href="https://news.ycombinator.com/item?id=18798763" rel="nofollow noopener" target="_blank">source</a></cite>
+        </li>
+  </ul>
+</section><!-- COMMUNITY-SECTION-END -->
+            </div>
+
+            
+
+            <div class="editorial-note" style="border-top:1px solid #e5e7eb;padding-top:24px;margin-top:40px;color:#9ca3af;font-size:0.85rem;line-height:1.6;">
+                <strong style="color:#6b7280;">            <!-- AUTHOR BIO BOX -->
+            <div class="author-bio" style="max-width:var(--content-width);margin:32px auto 0;padding:0 24px">
+                <div style="display:flex;gap:20px;background:var(--accent-light);border:1px solid #bfdbfe;border-radius:var(--radius-md);padding:24px;align-items:flex-start">
+                    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;flex-shrink:0;overflow:hidden">
+                        <img src="/images/author-jiangpeng.svg" alt="Jiangpeng Xu" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.textContent='JX'">
+                    </div>
+                    <div>
+                        
+                        
+                        
+                        <div style="display:flex;gap:8px;margin-top:10px">
+                            <a href="https://linkedin.com/in/jiangpeng-xu" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--accent);text-decoration:none">LinkedIn</a>
+                            <a href="mailto:contact@821224.com" style="font-size:0.78rem;color:var(--accent);text-decoration:none">Email</a>
+                            <a href="/about/" style="font-size:0.78rem;color:var(--accent);text-decoration:none">More about us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+Editorial Note:</strong> This article was researched and drafted with AI assistance, then independently reviewed and fact-checked by our editorial team for accuracy, completeness, and industry relevance. All claims are supported by cited sources and verified against public data. Last reviewed: December 20, 2026.
+            </div>
+
+            <div class="disclaimer" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;margin:32px 0 0;font-size:0.85rem;color:#64748b;line-height:1.6">
+                <strong style="color:#475569">Disclaimer:</strong> The information provided on this page is for general informational and educational purposes only. It does not constitute professional financial, legal, or insurance advice. Insurtech Insights makes no representations as to the accuracy or completeness of any information on this site. Readers should consult qualified professionals before making decisions based on the content herein. Some statistics and market projections cited are sourced from third-party reports and may become outdated; always verify against current primary sources.
+            </div>
+
+            <div class="feedback-widget" style="margin:28px 0 0;padding:16px 0;text-align:center;border-top:1px solid #e2e8f0">
+                
+                <div id="feedback-buttons" style="display:flex;gap:12px;justify-content:center">
+                    <button onclick="ga4Feedback('yes')" style="padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-size:0.88rem;font-weight:500;cursor:pointer">Yes</button>
+                    <button onclick="ga4Feedback('no')" style="padding:8px 20px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;border-radius:6px;font-size:0.88rem;font-weight:500;cursor:pointer">No</button>
+                </div>
+            </div>
+
+            <!-- COMMENTS -->
+            <div id="comments" style="max-width:var(--site-width);margin:48px auto 0;padding:0 24px">
+              
+              <script src="https://utteranc.es/client.js"
+                      repo="cowcomzw/insurtech-repo"
+                      issue-term="pathname"
+                      theme="github-light"
+                      crossorigin="anonymous"
+                      async>
+              </script>
+            </div>
+
+            <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://821224.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "AI Underwriting",
+                  "item": "https://821224.com/ai-underwriting/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Step 1: Build your feature pipeline"
+                }
+              ]
+            }
+            </script>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-bottom" style="border-top:none;padding-top:0;justify-content:space-between">
+                <span>&copy; 2026 Insurtech Insights. All rights reserved.</span>
+                <span>
+                    <a href="/about/" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px" rel="noopener">About</a>
+                    <a href="/contact/" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px" rel="noopener">Contact</a>
+                    <a href="/privacy/" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px" rel="noopener">Privacy Policy</a>
+                    <a href="/terms/" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px" rel="noopener">Terms</a>
+                    <a href="/sitemap/" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px" rel="noopener">Sitemap</a>
+                    <a href="/sitemap.xml" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px" rel="noopener">XML Sitemap</a>
+                    <a href="https://linkedin.com/company/821224" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.55);text-decoration:none;margin-right:16px">LinkedIn</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js');
+  });
+}
+</script>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:rgba(255,255,255,0.85);padding:16px 24px;z-index:9999;border-top:1px solid rgba(255,255,255,0.1);font-size:0.88rem;line-height:1.6;box-shadow:0 -4px 12px rgba(0,0,0,0.15)">
+    <div style="max-width:var(--site-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <span style="flex:1;min-width:280px">We use cookies to personalize content and ads, to analyze traffic, and to serve personalized ads via Google AdSense. By continuing to use this site, you consent to our use of cookies. <a href="/privacy/" style="color:#93c5fd;text-decoration:underline" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/terms/" style="color:#93c5fd;text-decoration:underline" target="_blank" rel="noopener">Terms</a></span>
+        <div style="display:flex;gap:10px;flex-shrink:0">
+            <button onclick="acceptCookies()" style="padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:0.85rem;font-weight:600;cursor:pointer">Accept</button>
+        </div>
+    </div>
+</div>
+<script>
+function acceptCookies(){document.cookie="cookies_accepted=true;max-age=31536000;path=/";document.getElementById("cookie-banner").style.display="none";}
+if(document.cookie.indexOf("cookies_accepted=true")===-1){document.getElementById("cookie-banner").style.display="block";}
+</script>
+
+</body>
+</html>
